@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #f4f4f4;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+        .email-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .email-header h1 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .email-body {
+            padding: 40px 30px;
+        }
+        .greeting {
+            font-size: 18px;
+            color: #333333;
+            margin-bottom: 20px;
+        }
+        .content-text {
+            font-size: 16px;
+            color: #666666;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        .otp-container {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border: 2px dashed #667eea;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .otp-label {
+            font-size: 14px;
+            color: #666666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .otp-code {
+            font-size: 42px;
+            font-weight: 700;
+            color: #667eea;
+            letter-spacing: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .security-warning {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
+        .security-warning p {
+            margin: 0;
+            color: #856404;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .security-warning strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #856404;
+        }
+        .expiry-info {
+            background-color: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+        }
+        .expiry-info p {
+            margin: 0;
+            color: #0c5460;
+            font-size: 14px;
+        }
+        .email-footer {
+            background-color: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+        .footer-text {
+            font-size: 14px;
+            color: #888888;
+            margin-bottom: 10px;
+        }
+        .social-links {
+            margin-top: 20px;
+        }
+        .social-links a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 14px;
+        }
+        .divider {
+            height: 1px;
+            background-color: #e9ecef;
+            margin: 30px 0;
+        }
+        @media only screen and (max-width: 600px) {
+            .email-body {
+                padding: 30px 20px;
+            }
+            .email-header {
+                padding: 30px 20px;
+            }
+            .email-header h1 {
+                font-size: 24px;
+            }
+            .otp-code {
+                font-size: 36px;
+                letter-spacing: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="email-header">
+            <h1>🔐 OTP Verification</h1>
+        </div>
+        
+        <div class="email-body">
+            <p class="greeting">
+                Hello <%= data?.user?.name || data?.user?.email || 'there' %>,
+            </p>
+            
+            <p class="content-text">
+                You have requested to verify your account or reset your password. Please use the One-Time Password (OTP) below to complete your request.
+            </p>
+            
+            <div class="otp-container">
+                <div class="otp-label">Your Verification Code</div>
+                <div class="otp-code"><%= data?.token || '000000' %></div>
+                <div class="otp-label" style="margin-top: 15px; font-size: 12px;">This code will expire in <%= data?.expireTime || '10' %> minutes</div>
+            </div>
+            
+            <div class="expiry-info">
+                <p>
+                    ⏰ <strong>Important:</strong> This OTP is valid for a limited time only. Please use it promptly to complete your verification.
+                </p>
+            </div>
+            
+            <div class="security-warning">
+                <strong>🛡️ Security Notice:</strong>
+                <p>
+                    • Never share this OTP with anyone<br>
+                    • Our team will never ask for your OTP<br>
+                    • If you didn't request this code, please ignore this email<br>
+                    • For your security, this code can only be used once
+                </p>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <p class="content-text">
+                If you're having trouble, you can request a new OTP from the verification page. If you didn't request this code, please ignore this email or contact our support team if you have concerns.
+            </p>
+            
+            <p class="content-text" style="margin-top: 30px;">
+                Best regards,<br>
+                <strong>The CoffeeBean Team</strong>
+            </p>
+        </div>
+        
+        <div class="email-footer">
+            <p class="footer-text">
+                This email was sent to <%= data?.user?.email || 'you' %>. If you didn't request this OTP, please ignore this email or contact support.
+            </p>
+            <p class="footer-text">
+                &copy; <%= new Date().getFullYear() %> CoffeeBean. All rights reserved.
+            </p>
+            <div class="social-links">
+                <a href="#">Privacy Policy</a> | 
+                <a href="#">Terms of Service</a> | 
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
